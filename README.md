@@ -5,8 +5,8 @@
 ## Pipeline
 
 1. Ham açı ve mesafe verilerini okuyup aralık dışı noktaları eler, 2B Kartezyen `(x, y)` koordinatlara çevirir (`main.c`).
-2. **DBSCAN** ile yakın noktaları kümeler, ayrık gürültü noktalarını dışarıda bırakır.
-3. Her küme üzerinde **RANSAC** çalıştırarak (`1000` iterasyon, `DISTANCE_THRESHOLD = 0.1`, en az `8` inlier) doğru parçalarını `(A, B, C)` çıkarır.
+2. DBSCAN ile yakın noktaları kümeler, ayrık gürültü noktalarını dışarıda bırakır.
+3. Her küme üzerinde RANSAC çalıştırarak (`1000` iterasyon, `DISTANCE_THRESHOLD = 0.1`, en az `8` inlier) doğru parçalarını `(A, B, C)` çıkarır.
 4. En az `60.0` derece açıyla kesişen doğruların kesişim noktalarını hesaplar ve sensör merkezine en yakın köşeyi belirler.
 
 ## Derleme ve çalıştırma
