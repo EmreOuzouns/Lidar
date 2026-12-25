@@ -1,5 +1,7 @@
 # Lidar
 
+![CI](https://github.com/EmreOuzouns/Lidar/actions/workflows/ci.yml/badge.svg)
+
 2D LIDAR tarama verilerini C ile işleyen bir komut satırı programı. Ham kutupsal ölçümleri okuyup geçersiz noktaları temizler, kümeler, duvar doğrularını çıkarır ve kesişim köşelerini bulur.
 
 ## Pipeline
