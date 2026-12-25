@@ -1,36 +1,36 @@
-# LIDAR Data Processing Project
+# Lidar
 
-This project is a C implementation of a 2D LIDAR scan processing pipeline designed to turn raw polar distance measurements into structured geometric features such as clusters, wall line segments, and corner intersections. It was developed to explore how autonomous systems and robotics software filter noisy sensor scans, group physical objects, and extract reliable environmental boundaries using classical computational geometry algorithms.
+2D LIDAR tarama verilerini C ile işleyen bir komut satırı programı. Ham kutupsal ölçümleri okuyup geçersiz noktaları temizler, kümeler, duvar doğrularını çıkarır ve kesişim köşelerini bulur.
 
-The program reads raw LIDAR range data, filters out invalid or out-of-bounds readings, and converts each measurement from polar coordinates (angle and distance) into 2D Cartesian `(x, y)` points. It then groups nearby points into distinct clusters with DBSCAN, fits straight wall segments to each cluster using RANSAC, and computes valid corner intersections between extracted lines before exporting the results to output files for visualization.
+## Pipeline
 
----
+1. Ham açı ve mesafe verilerini okuyup aralık dışı noktaları eler, 2B Kartezyen `(x, y)` koordinatlara çevirir (`main.c`).
+2. **DBSCAN** ile yakın noktaları kümeler, ayrık gürültü noktalarını dışarıda bırakır.
+3. Her küme üzerinde **RANSAC** çalıştırarak (`1000` iterasyon, `DISTANCE_THRESHOLD = 0.1`, en az `8` inlier) doğru parçalarını `(A, B, C)` çıkarır.
+4. En az `60.0` derece açıyla kesişen doğruların kesişim noktalarını hesaplar ve sensör merkezine en yakın köşeyi belirler.
 
-## Technical Overview
+## Derleme ve çalıştırma
 
-- **Coordinate Filtering & Conversion (`main.c`):** Reads range scans, discards invalid points, and projects polar measurements into 2D Cartesian space.
-- **Clustering (DBSCAN):** Separates scan points into coherent object/wall clusters while ignoring isolated noise points.
-- **Line Extraction (RANSAC):** Runs `1000` RANSAC iterations per cluster (requiring a minimum of `8` inliers within `DISTANCE_THRESHOLD = 0.1`) to extract robust line segments `(A, B, C)` and endpoints.
-- **Intersection & Nearest Corner Detection:** Computes intersections between extracted lines that meet at an angle of at least `60.0` degrees (`MIN_INTERSECTION_ANGLE`) and identifies the closest corner to the sensor origin.
-- **Build & Run:**
-  ```bash
-  git clone https://github.com/EmreOuzouns/Lidar.git
-  cd Lidar
-  gcc main.c -o lidar -lm
-  ./lidar
-  ```
-- **Documentation:** See `LidarProje.pdf` for the full project report.
+`Makefile` veya doğrudan `gcc` ile derleyebilirsiniz:
 
----
+```bash
+make
+./lidar
+```
 
-## Output Visualization
+Veya:
 
-The visualization below illustrates the clustered LIDAR scan points, RANSAC-fitted line segments, and detected corner intersections produced by the pipeline.
+```bash
+gcc -Wall -O2 main.c -o lidar -lm
+./lidar
+```
+
+## Çıktı örneği
+
+Kümelenmiş noktalar, RANSAC ile bulunan doğrular ve tespit edilen köşeler:
 
 <img width="569" height="546" alt="Lidar Output" src="https://github.com/user-attachments/assets/bbd2cab0-30e1-4779-8d53-09f17623ab1d" />
 
----
+## Lisans
 
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT Lisansı. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakabilirsiniz.
